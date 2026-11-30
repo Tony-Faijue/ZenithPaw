@@ -32,6 +32,7 @@ import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppTextField
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppToggleButton
 import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopItemCard
 import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopItemGallery
+import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopItemPreviewDialog
 import zahid.neobrutal.buttons.NeoButton
 import zahid.neobrutal.cards.NeoBasicCard
 import zahid.neobrutal.inputs.NeoTextField
@@ -176,7 +177,7 @@ fun AppImageButtonPreview(){
 @Composable
 fun ShopItemCardPreview() {
     val state = ShopItemUiState("carrot", "Carrot", "", 10, "A carrot with vitamin c", 20, "shop_id_1")
-    ZenithPawTheme {
+    ZenithPawTheme(dynamicColor = false) {
         ShopItemCard(
             state,
             onClick = {},
@@ -201,10 +202,26 @@ fun ShopItemGalleryPreview(){
         name = "Food Shop",
         availableItems = shopItems
     )
-    ZenithPawTheme {
+    ZenithPawTheme(dynamicColor = false) {
         ShopItemGallery(
             uiState = state,
             modifier = Modifier.size(width = 400.dp, height = 200.dp),
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "ShopItemPreviewDialog Preview")
+@Composable
+fun ShopItemPreviewDialogPreview(){
+    val state = ShopItemUiState("carrot", "Carrot", "", 10, "Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.\n" +
+            "\n" +
+            "Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque faucibus ex sapien vitae pellentesque sem placerat. In id cursus mi pretium tellus duis convallis. Tempus leo eu aenean sed diam urna tempor. Pulvinar vivamus fringilla lacus nec metus bibendum egestas. Iaculis massa nisl malesuada lacinia integer nunc posuere. Ut hendrerit semper vel class aptent taciti sociosqu. Ad litora torquent per conubia nostra inceptos himenaeos.",
+        20, "shop_id_1")
+    ZenithPawTheme(dynamicColor = false) {
+        ShopItemPreviewDialog(
+            state = state,
+            onClick = {},
+            modifier = Modifier.size(width = 500.dp, height = 400.dp)
         )
     }
 }

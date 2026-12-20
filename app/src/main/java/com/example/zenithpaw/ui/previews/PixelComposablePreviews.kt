@@ -2,17 +2,21 @@ package com.example.zenithpaw.ui.previews
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -30,9 +34,12 @@ import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppIconButton
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppImageButton
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppTextField
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppToggleButton
+import com.example.zenithpaw.ui.uiscreens.pixelcomposables.ProfileCard
 import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopItemCard
 import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopItemGallery
 import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopItemPreviewDialog
+import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopScreenContent
+import com.example.zenithpaw.ui.user.UserUiState
 import zahid.neobrutal.buttons.NeoButton
 import zahid.neobrutal.cards.NeoBasicCard
 import zahid.neobrutal.inputs.NeoTextField
@@ -170,6 +177,54 @@ fun AppImageButtonPreview(){
     }
 }
 
+@Preview(showBackground = true, name = "ProfileCard")
+@Composable
+fun ProfileCardPreview() {
+    ZenithPawTheme(dynamicColor = false) {
+        Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally){
+            val myAvatarImage: ImageBitmap = ImageBitmap.imageResource(R.drawable.cat_run_jump)
+            val exampleGold = 150
+            ProfileCard(
+                title = "John Doe",
+                subtitle = "JohnDoe@example.com",
+                avatar = myAvatarImage,
+                avatarDescription = "User Avatar",
+                stats = {
+                    // Example stats with simple gold example
+                    Column(
+                        modifier = Modifier.width(150.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ){
+                        Row(){
+                            Text("Gold:")
+                            Text(exampleGold.toString())
+                        }
+                    }
+                },
+                actions = {
+                    // Example actions with button example
+                    Column(
+                        modifier = Modifier.width(150.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ){
+                        AppButton(
+                            modifier = Modifier
+                                .height(50.dp)
+                                .width(180.dp),
+                            text = "Edit Profile",
+                            onClick = {},
+                            textStyle = TextStyle(
+                                fontFamily = FontFamily.Monospace,
+                                fontSize = 16.sp
+                            )
+                        )
+                    }
+                }
+            )
+        }
+    }
+}
+
 /**
  * Simple Preview for ShopItemCard
  */
@@ -222,6 +277,35 @@ fun ShopItemPreviewDialogPreview(){
             state = state,
             onClick = {},
             modifier = Modifier.size(width = 500.dp, height = 400.dp)
+        )
+    }
+}
+
+@Preview(showBackground = true, name = "ShopScreenContent Preview")
+@Composable
+fun ShopScreenContentPreview(){
+    val shopItems: List<ShopItemUiState> = listOf(
+        ShopItemUiState("carrot", "Carrot", "", 10, "A carrot", 20, "shop_id_1"),
+        ShopItemUiState("broccoli", "Broccoli", "", 10, "A broccoli", 20, "shop_id_1"),
+        ShopItemUiState("strawberry", "Strawberry", "", 10, "A strawberry", 20, "shop_id_1"),
+    )
+
+    val shopState: ShopUiState = ShopUiState(
+        shopId = "shop_id_1",
+        name = "Food Shop",
+        availableItems = shopItems
+    )
+
+    val userState: UserUiState = UserUiState(
+        userId = "user_id_1",
+        name = "John Doe",
+        email = "JohnDoe@example.com",
+        gold = 150
+    )
+    ZenithPawTheme(dynamicColor = false){
+        ShopScreenContent(
+            uiState = shopState,
+            userState = userState
         )
     }
 }

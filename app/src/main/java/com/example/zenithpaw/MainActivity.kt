@@ -34,6 +34,8 @@ import com.example.zenithpaw.ui.uiscreens.loginscreen.LoginScreenContent
 import com.example.zenithpaw.ui.uiscreens.mainscreen.MainScreenContent
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.SpriteSheetAnimation
 import com.example.zenithpaw.ui.uiscreens.registerscreen.RegisterScreenContent
+import com.example.zenithpaw.ui.uiscreens.shopscreen.ShopScreenContent
+import com.example.zenithpaw.ui.viewmodels.ShopViewModel
 import com.example.zenithpaw.ui.viewmodels.UserViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -92,7 +94,12 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(route = Screen.Profile.route){Text("Profile")}
-                        composable(route = Screen.Shop.route){}
+                        composable(route = Screen.Shop.route){
+                            ShopScreen(
+                                onNavigate = navigateAction,
+                                onNavigateBack = { navController.popBackStack() }
+                            )
+                        }
                         composable(route = Screen.Tasks.route){}
                         composable(route = Screen.TaskDetails.route){}
                         composable(route = Screen.Pets.route){}
@@ -191,4 +198,20 @@ fun LoginScreen(viewModel: UserViewModel = hiltViewModel(), onNavigate: (String,
     }
 
     LoginScreenContent(uiState = uiState, onEvent = viewModel::onEvent)
+}
+
+@Composable
+fun ShopScreen(viewModel: ShopViewModel = hiltViewModel(), onNavigate: (String, String?, Boolean) -> Unit, onNavigateBack: () -> Unit){
+    val uiState by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(viewModel.navigationEvent) {
+        viewModel.navigationEvent.collect {event ->
+            when(event){
+                is NavigationEvent.Navigate -> onNavigate(event.route, event.popUpToRoute, event.inclusive)
+                is NavigationEvent.NavigateBack -> onNavigateBack()
+            }
+        }
+    }
+
+    ShopScreenContent(uiState = uiState)
 }

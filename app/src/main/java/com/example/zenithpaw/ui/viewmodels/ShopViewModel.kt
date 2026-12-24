@@ -35,7 +35,7 @@ class ShopViewModel @Inject constructor(
     private val userRepository: UserRepository,
     private val userInventoryItemRepository: UserInventoryItemRepository,
     @DefaultDispatcher private val defaultDispatcher: CoroutineDispatcher
-    ): ViewModel() {
+    ): BaseViewModel() {
     private val _uiState =
         MutableStateFlow(ShopUiState(isLoading = true)) //loading shop state first)
     val uiState: StateFlow<ShopUiState> = _uiState.asStateFlow()
@@ -65,7 +65,8 @@ class ShopViewModel @Inject constructor(
                     } else {
                         _uiState.update { currentState ->
                             currentState.copy(
-                                userBalance = currentUser.gold
+                                userBalance = currentUser.gold,
+                                userName = currentUser.name
                             )
                         }
                     }

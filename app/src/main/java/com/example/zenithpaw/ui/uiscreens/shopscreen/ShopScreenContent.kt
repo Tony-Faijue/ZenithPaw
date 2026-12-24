@@ -26,15 +26,14 @@ import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppIcon
 @Composable
 fun ShopScreenContent(
     uiState: ShopUiState,
-    userState: UserUiState,
 ){
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ){
         ProfileCard(
-            title = userState.name,
-            subtitle = userState.email,
+            title = uiState.userName,
+            subtitle = "User Profile",
             avatar = ImageBitmap.imageResource(R.drawable.cat_run_jump),
             avatarDescription = "User Avatar",
             stats = {
@@ -50,7 +49,7 @@ fun ShopScreenContent(
                             iconSize = 25.dp,
                             borderColor = MaterialTheme.colorScheme.surface,
                         )
-                        Text(userState.gold.toString())
+                        Text(uiState.userBalance.toString())
                     }
                 }
             }

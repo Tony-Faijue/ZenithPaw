@@ -10,6 +10,9 @@ class ShopRepositoryImpl @Inject constructor(private val shopDao: ShopDao) : Sho
     override suspend fun upsertShop(shop: Shop) {
         shopDao.upsertShop(shop)
     }
+    override suspend fun upsertShops(shops: List<Shop>) {
+        shopDao.upsertShops(shops)
+    }
     override suspend fun deleteShop(shop: Shop) {
         shopDao.deleteShop(shop)
     }

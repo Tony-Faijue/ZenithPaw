@@ -296,16 +296,9 @@ fun ShopScreenContentPreview(){
         availableItems = shopItems
     )
 
-    val userState: UserUiState = UserUiState(
-        userId = "user_id_1",
-        name = "John Doe",
-        email = "JohnDoe@example.com",
-        gold = 150
-    )
     ZenithPawTheme(dynamicColor = false){
         ShopScreenContent(
-            uiState = shopState,
-            userState = userState
+            uiState = shopState
         )
     }
 }

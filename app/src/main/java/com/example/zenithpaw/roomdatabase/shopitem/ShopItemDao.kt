@@ -18,6 +18,10 @@ interface ShopItemDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertShopItem(shopItem: ShopItem)
 
+    //Cloud Sync and bulk upsert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertShopItems(shopItems: List<ShopItem>)
+
     @Delete
     suspend fun deleteShopItem(shopItem: ShopItem)
 

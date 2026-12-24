@@ -12,6 +12,7 @@ data class ShopUiState(
     //Data
     val availableItems: List<ShopItemUiState> = emptyList(),
     val userBalance: Int = 0,
+    val userName: String = "",
 
     //UI Logic State
     val selectedItem: ShopItemUiState? = null,

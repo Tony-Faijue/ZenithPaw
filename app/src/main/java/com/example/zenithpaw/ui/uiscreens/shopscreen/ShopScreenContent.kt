@@ -21,45 +21,57 @@ import com.example.zenithpaw.ui.uievents.ShopUiEvent
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.ProfileCard
 import com.example.zenithpaw.ui.user.UserUiState
 import com.example.zenithpaw.R
+import com.example.zenithpaw.ui.shopitem.ShopItemUiState
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppIcon
 
 @Composable
 fun ShopScreenContent(
     uiState: ShopUiState,
+    onEvent: (ShopUiEvent) -> Unit
 ){
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ){
-        ProfileCard(
-            title = uiState.userName,
-            subtitle = "User Profile",
-            avatar = ImageBitmap.imageResource(R.drawable.cat_run_jump),
-            avatarDescription = "User Avatar",
-            stats = {
-                Column(
-                    modifier = Modifier.width(150.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ){
-                    Row(){
-                        AppIcon(
-                            icon = ImageBitmap.imageResource(R.drawable.coin_sprite),
-                            iconDescription = "Gold Coin",
-                            iconContentScale = ContentScale.Fit,
-                            iconSize = 25.dp,
-                            borderColor = MaterialTheme.colorScheme.surface,
-                        )
-                        Text(uiState.userBalance.toString())
+    if(uiState.isBuyingVisible){
+        ShopItemPreviewDialog(
+            state = uiState.selectedItem ?: ShopItemUiState(),
+            onDismiss = onEvent,
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+    else{
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ){
+            ProfileCard(
+                title = uiState.userName,
+                subtitle = "User Profile",
+                avatar = ImageBitmap.imageResource(R.drawable.cat_run_jump),
+                avatarDescription = "User Avatar",
+                stats = {
+                    Column(
+                        modifier = Modifier.width(150.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ){
+                        Row(){
+                            AppIcon(
+                                icon = ImageBitmap.imageResource(R.drawable.coin_sprite),
+                                iconDescription = "Gold Coin",
+                                iconContentScale = ContentScale.Fit,
+                                iconSize = 25.dp,
+                                borderColor = MaterialTheme.colorScheme.surface,
+                            )
+                            Text(uiState.userBalance.toString())
+                        }
                     }
                 }
-            }
-        )
+            )
 
-        Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-        ShopItemGallery(
-            uiState = uiState,
-            modifier = Modifier.fillMaxWidth()
-        )
+            ShopItemGallery(
+                uiState = uiState,
+                onEvent = onEvent,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
     }
 }

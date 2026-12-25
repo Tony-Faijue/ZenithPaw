@@ -213,5 +213,5 @@ fun ShopScreen(viewModel: ShopViewModel = hiltViewModel(), onNavigate: (String, 
         }
     }
 
-    ShopScreenContent(uiState = uiState)
+    ShopScreenContent(uiState = uiState, onEvent = viewModel::onEvent)
 }

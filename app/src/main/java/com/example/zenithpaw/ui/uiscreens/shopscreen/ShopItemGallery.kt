@@ -26,6 +26,7 @@ import com.example.zenithpaw.ui.uievents.ShopUiEvent
 @Composable
 fun ShopItemGallery(
     uiState: ShopUiState,
+    onEvent: (ShopUiEvent) -> Unit,
     modifier: Modifier,
     rowWidth: Dp = 400.dp,
     rowHeight: Dp = 200.dp,
@@ -59,7 +60,7 @@ fun ShopItemGallery(
                         isPreviewVisible = uiState.isPreviewVisible,
                         onClick = {
                             // To preview confirmation dialog
-                            ShopUiEvent.OnShowConfirmBuyDialogClicked(item.shopItemId)
+                            onEvent(ShopUiEvent.OnShowConfirmBuyDialogClicked(item.shopItemId))
                         },
                         modifier = Modifier.size(width = itemWidth, height = itemHeight),
                         )

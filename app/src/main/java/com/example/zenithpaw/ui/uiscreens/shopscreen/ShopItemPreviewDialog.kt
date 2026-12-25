@@ -20,18 +20,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.example.zenithpaw.R
 import com.example.zenithpaw.ui.shopitem.ShopItemUiState
+import com.example.zenithpaw.ui.uievents.ShopUiEvent
 import com.example.zenithpaw.ui.uiscreens.pixelcomposables.AppIconButton
 
 @Composable
 fun ShopItemPreviewDialog(
     state: ShopItemUiState,
+    onDismiss: (ShopUiEvent) -> Unit,
     modifier: Modifier,
-    onClick: () -> Unit,
     itemWidth: Dp = 250.dp,
     itemHeight: Dp = 150.dp
 ){
     Dialog(
-        onDismissRequest = onClick
+        onDismissRequest = { onDismiss(ShopUiEvent.OnDismissConfirmBuyDialogClicked) }
     ){
         Box(
             modifier = modifier
@@ -45,7 +46,7 @@ fun ShopItemPreviewDialog(
                     .size(width = itemWidth, height = itemHeight)
             )
             AppIconButton(
-                onClick = onClick,
+                onClick = { onDismiss(ShopUiEvent.OnDismissConfirmBuyDialogClicked)},
                 iconHeight = 50.dp,
                 iconWidth = 50.dp,
                 iconTint = Color.White,

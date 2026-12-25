@@ -260,6 +260,7 @@ fun ShopItemGalleryPreview(){
     ZenithPawTheme(dynamicColor = false) {
         ShopItemGallery(
             uiState = state,
+            onEvent = {},
             modifier = Modifier.size(width = 400.dp, height = 200.dp),
         )
     }
@@ -275,7 +276,7 @@ fun ShopItemPreviewDialogPreview(){
     ZenithPawTheme(dynamicColor = false) {
         ShopItemPreviewDialog(
             state = state,
-            onClick = {},
+            onDismiss = {},
             modifier = Modifier.size(width = 500.dp, height = 400.dp)
         )
     }
@@ -298,7 +299,8 @@ fun ShopScreenContentPreview(){
 
     ZenithPawTheme(dynamicColor = false){
         ShopScreenContent(
-            uiState = shopState
+            uiState = shopState,
+            onEvent = {}
         )
     }
 }
